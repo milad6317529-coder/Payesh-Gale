@@ -96,6 +96,77 @@ dialog{border-color:var(--line);background:var(--white)}
 .signature{margin:22px 4px 4px;text-align:center;color:var(--muted);font:13px "B Nazanin",Tahoma,sans-serif;letter-spacing:.15px;opacity:.9}
 .signature span{display:inline-block;border-top:1px solid var(--line);padding:7px 18px 0}
 @media print{.theme-bar,.signature{display:none!important}}
+ 
+.checklist{max-height:150px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:7px;background:var(--cream);font-size:13px}
+.checklist label{display:flex;align-items:center;gap:6px;margin:3px 0;font-weight:400}
+.checklist input{width:auto;margin:0;accent-color:var(--accent)}
+@media(max-width:700px){#multiFilters{grid-template-columns:1fr 1fr!important}}
+@media print{
+ @page{size:A4 landscape;margin:5mm}
+ #tableBox{break-before:auto!important}
+ #dashboard{break-inside:avoid}
+ #table table{font-size:8px}
+ #table td,#table th{padding:3px}
+ #table tr:nth-child(n+18){display:none}\n #tableBox{break-before:auto!important;margin-top:4px}\n #table table{font-size:7px;line-height:1.15}\n #table td,#table th{padding:2px!important}\n #dashboard .grid{grid-template-columns:repeat(5,1fr);gap:4px}\n #dashboard .charts{display:none}\n #dashboard .note{font-size:9px;padding:4px;margin:3px 0}\n header{padding:5px 10px}h1{font-size:15px}header p{font-size:9px}
+ header p{font-size:10px}
+}
+
+.multi-search{width:100%;margin:5px 0;padding:8px;border:1px solid var(--line);border-radius:8px}
+.filter-actions{grid-column:1/-1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#filterStatus{font-size:12px;color:var(--muted)}
+.date-wrap{display:flex;gap:5px;align-items:center}.date-wrap input{flex:1;min-width:0}
+.calendar-btn{width:44px;min-width:44px;height:44px;font-size:21px;padding:4px;border-radius:10px;background:var(--soft);color:var(--accent-dark)}
+#calendar{border:1px solid var(--line);background:var(--white);padding:16px}
+#calendar #days button{border-radius:9px;min-height:38px;background:var(--cream)}
+#calendar #days button.on{background:var(--accent);color:white}
+#managementPrint{display:none}
+@media(max-width:700px){#multiFilters{grid-template-columns:1fr 1fr!important}}
+@font-face{font-family:"B Nazanin";src:local("B Nazanin"),local("BNazanin"),local("Noto Kufi Arabic")}
+@font-face{font-family:"B Titr";src:local("B Titr"),local("BTitr"),local("Noto Kufi Arabic")}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{width:297mm;height:210mm;margin:0!important;padding:0!important;background:#fff!important;overflow:hidden!important}
+ body{font-family:"B Nazanin",fa,Tahoma,sans-serif!important;font-size:9px!important}
+ body>main{display:block!important;position:static!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ body>main>*:not(#managementPrint){display:none!important}
+ #managementPrint{display:block!important;position:fixed!important;inset:0!important;width:297mm!important;height:210mm!important;padding:9mm 10mm 7mm!important;box-sizing:border-box!important;direction:rtl!important;overflow:hidden!important;color:#172a38!important;font-family:"B Nazanin",fa,Tahoma,sans-serif!important;background:#fff!important}
+ #managementPrint,#managementPrint *{visibility:visible!important}
+ #managementPrint:before{content:"";position:absolute;top:0;left:0;right:0;height:25mm;background:linear-gradient(135deg,#123e50,#087f85 65%,#4fa5a4);z-index:0;clip-path:polygon(0 0,100% 0,100% 70%,92% 78%,84% 70%,75% 82%,66% 70%,57% 80%,48% 68%,38% 82%,28% 70%,18% 80%,9% 68%,0 78%)}
+ #managementPrint>*{position:relative;z-index:1;visibility:visible!important}
+ #managementPrint .mp-head{height:20mm;display:flex;justify-content:space-between;align-items:center;border:0!important;padding:0 6mm!important;margin:0 0 4mm!important;color:#fff!important}
+ #managementPrint .mp-head h1{font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif!important;font-size:19px!important;margin:0 0 2px!important;color:#fff!important}
+ #managementPrint .mp-head div{color:#fff!important}
+ #managementPrint .mp-meta{font-size:9px;text-align:left;line-height:1.8}
+ #managementPrint .mp-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:4mm;margin:2mm 0 4mm}
+ #managementPrint .mp-card{border:1px solid #b8c5cb;border-radius:8px;padding:3mm 2mm;background:#f7fbfc!important;text-align:center;font-size:10px}
+ #managementPrint .mp-card b{display:block;font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif;font-size:17px;margin-top:1mm;color:#087f85}
+ #managementPrint table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:8px;background:#fff}
+ #managementPrint th,#managementPrint td{border:1px solid #aebcc2;padding:2.2mm 1.5mm;line-height:1.35;overflow-wrap:anywhere;vertical-align:middle}
+ #managementPrint th{font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif;background:#dcebed!important;color:#17374a!important;font-size:8.5px}
+ #managementPrint .mp-note{font-size:8px;border:1px solid #c5d2d7;border-radius:5px;padding:2mm;margin-top:3mm;background:#f7fbfc!important}
+ #managementPrint .mp-foot{font-size:7px;margin-top:2mm;text-align:left;color:#647985}
+}
+
+.report-preview{width:min(1120px,96vw);max-width:1120px;height:min(800px,94vh);padding:0;border:1px solid var(--line);border-radius:16px;background:#eef3f5;overflow:hidden}
+.report-preview::backdrop{background:#102f3b99}
+.preview-toolbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line);font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif}
+.preview-toolbar div{display:flex;gap:8px}.preview-toolbar button{min-height:40px;padding:7px 14px}
+#reportPreviewContent{padding:18px;direction:rtl;font-family:"B Nazanin",fa,Tahoma,sans-serif}
+#reportPreviewContent .mp-page{max-width:1050px;min-height:680px;margin:auto;background:#fff;padding:26px 30px;border-radius:10px;box-shadow:0 6px 25px #19374620;position:relative;overflow:hidden}
+#reportPreviewContent .mp-page:before{content:"";position:absolute;top:0;left:0;right:0;height:125px;background:linear-gradient(135deg,#123e50,#087f85 65%,#4fa5a4);clip-path:polygon(0 0,100% 0,100% 70%,92% 78%,84% 70%,75% 82%,66% 70%,57% 80%,48% 68%,38% 82%,28% 70%,18% 80%,9% 68%,0 78%)}
+#reportPreviewContent .mp-page>*{position:relative;z-index:1}
+#reportPreviewContent .mp-head{height:100px;display:flex;justify-content:space-between;align-items:center;color:#fff;padding:0 20px;margin-bottom:16px}
+#reportPreviewContent .mp-head h1{font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif;font-size:23px;margin:0 0 5px;color:#fff}
+#reportPreviewContent .mp-head div{color:#fff}.report-preview .mp-meta{font-size:12px;text-align:left;line-height:1.8}
+#reportPreviewContent .mp-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:10px 0 16px}
+#reportPreviewContent .mp-card{border:1px solid #b8c5cb;border-radius:8px;padding:10px 6px;background:#f7fbfc;text-align:center;font-size:13px}
+#reportPreviewContent .mp-card b{display:block;font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif;font-size:20px;margin-top:3px;color:#087f85}
+#reportPreviewContent table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11px;background:#fff}
+#reportPreviewContent th,#reportPreviewContent td{border:1px solid #aebcc2;padding:7px 5px;line-height:1.4;overflow-wrap:anywhere;vertical-align:middle}
+#reportPreviewContent th{font-family:"B Titr","B Nazanin",fa,Tahoma,sans-serif;background:#dcebed;color:#17374a;font-size:11px}
+#reportPreviewContent .mp-note{font-size:10px;border:1px solid #c5d2d7;border-radius:5px;padding:8px;margin-top:10px;background:#f7fbfc}
+#reportPreviewContent .mp-foot{font-size:9px;margin-top:7px;text-align:left;color:#647985}
+@media(max-width:700px){.preview-toolbar{flex-wrap:wrap}.report-preview .mp-cards{grid-template-columns:repeat(2,1fr)}#reportPreviewContent{padding:8px}.preview-toolbar{padding:9px}.preview-toolbar strong{font-size:13px}}
 </style><main>
 <header><span>KLP</span><div><h1>پایش گله‌های بیمار</h1><p>کنترل کیفیت گلستان • تحلیل سابقه فارم و روند تلفات</p></div><div class="flex end hide"><button onclick="pick()">＋ بارگذاری اکسل</button><button onclick="pdf()">چاپ / ذخیره PDF</button><input type="file" id="file" accept=".xlsb,.json" hidden></div></header>
 <div class="theme-bar hide" aria-label="انتخاب تم رنگی"><strong>تم ظاهری سامانه:</strong>
@@ -108,12 +179,19 @@ dialog{border-color:var(--line);background:var(--white)}
 <div id="app" hidden><div id="filters" class="box">
 <label>جستجوی زنده<input type="search" id="q" placeholder="فارم، گله، دامپزشک، شرح حال…"></label>
 <label>فارم<select id="farm"></select></label><label>مبنای تاریخ<select id="basis"><option value="10">روز تلفات</option><option value="9">درگیری</option><option value="4">جوجه‌ریزی</option><option value="11">ثبت گزارش</option></select></label>
-<label>از تاریخ<input id="from" readonly placeholder="شروع بازه ▾" onclick="showDates(this)"></label>
-<label>تا تاریخ<input id="to" readonly placeholder="پایان بازه ▾" onclick="showDates(this)"></label>
-<button onclick="resetAll()">پاک کردن فیلترها</button></div>
+<label>از تاریخ<div class="date-wrap"><input id="from" readonly placeholder="انتخاب تاریخ شمسی"><button type="button" class="calendar-btn" onclick="showDates(el('from'))">▦</button></div></label>
+<label>تا تاریخ<div class="date-wrap"><input id="to" readonly placeholder="انتخاب تاریخ شمسی"><button type="button" class="calendar-btn" onclick="showDates(el('to'))">▦</button></div></label>
+<button onclick="applyFilters()">اعمال فیلترها</button><button onclick="resetAll()">پاک کردن فیلترها</button></div>
 <div class="flex hide" style="margin-top:9px"><select style="width:210px" id="cause"></select><select style="width:175px" id="breed"></select><select style="width:165px" id="contract"></select><button onclick="recent(7)">۷ روز آخر فایل</button><button onclick="recent(30)">۳۰ روز آخر فایل</button><button class="end" onclick="backup()">دریافت پشتیبان</button></div>
+<div id="multiFilters" class="box" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<div><strong>انتخاب فارم‌ها</strong><input class="multi-search" id="farmSearch" placeholder="جستجوی نام فارم…"><div id="farmChecks" class="checklist"></div></div>
+<div><strong>انتخاب بیماری‌ها</strong><input class="multi-search" id="diseaseSearch" placeholder="جستجوی بیماری…"><div id="diseaseChecks" class="checklist"></div></div>
+<div><strong>نوع قرارداد</strong><input class="multi-search" id="contractSearch" placeholder="جستجوی نوع قرارداد…"><div id="contractChecks" class="checklist"></div></div>
+<div><strong>منطقه</strong><input class="multi-search" id="regionSearch" placeholder="جستجوی منطقه…"><div id="regionChecks" class="checklist"></div></div>
+<div class="filter-actions"><button type="button" class="main" onclick="applyFilters()">اعمال فیلترها</button><button type="button" onclick="clearSelections()">پاک کردن انتخاب‌ها</button><span id="filterStatus">برای اعمال انتخاب‌ها، دکمه اعمال فیلترها را بزنید.</span></div>
+</div>
 <nav class="flex"><button data-v="0">گزارش مدیریتی</button><button data-v="1">مقایسه دوره‌های فارم</button><button data-v="2">ریز گزارش روزانه</button><button data-v="3">کنترل کیفیت داده</button><button data-v="4">سوابق ورود</button></nav>
-<div id="printScope"></div><div id="dashboard"></div><div class="box" id="tableBox"><h2 id="title"></h2><div id="table" class="scroll"></div><div id="pages" class="flex"></div></div>
+<div id="printScope"></div><div id="managementPrint"></div><div id="dashboard"></div><div class="box" id="tableBox"><h2 id="title"></h2><div id="table" class="scroll"></div><div id="pages" class="flex"></div></div>
 <details class="box"><summary>روش محاسبه و محدودیت سوابق</summary>
 <p>مبنای کلید ورود، نام یکسان‌سازی‌شده، شماره گله و روز تلفات است. با نبود شماره، تاریخ جوجه‌ریزی جایگزین می‌شود. هم‌پوشانی‌ها با اولویت آمار عددی و کامل‌تر شمارش می‌شوند. تغییر خود کلید ممکن است به ایجاد سابقه جدید منجر شود. فایل جدید رکوردهای حذف‌شده از اکسل را از سابقه پاک نمی‌کند.</p>
 <p>به دلیل نبود کد ثابت فارم، نام‌هایی که در یک شماره گله تعداد ورودی یکسان دارند به‌صورت احتمالی مرتبط می‌شوند. نام‌های اصلی در جزئیات قابل بررسی‌اند. دوره قبل یعنی نزدیک‌ترین دوره ثبت‌شده قبل از جوجه‌ریزی یا اولین گزارش دوره انتخابی، حتی خارج از بازه. این فایل شامل همه دوره‌های سالم نیست.</p>
@@ -121,6 +199,7 @@ dialog{border-color:var(--line);background:var(--white)}
 </div><footer class="signature"><span>توسعه‌دهنده: میلاد طیبی وقار • نسخه ۲</span></footer></main>
 <dialog id="calendar"><div class="flex"><button onclick="move(-1)">❮</button><select id="jm"></select><select id="jy"></select><button onclick="move(1)">❯</button></div><div id="days"></div><div class="flex"><button onclick="choose(jal(Date.now()))">امروز</button><button onclick="choose('')">پاک کردن</button><button onclick="this.closest('dialog').close()">بستن</button></div></dialog>
 <dialog id="modal"><button onclick="this.closest('dialog').close()">× بستن</button><div id="details"></div></dialog>
+<dialog id="reportPreview" class="report-preview"><div class="preview-toolbar"><strong>پیش‌نمایش خروجی گزارش مدیریتی</strong><div><button type="button" class="main" onclick="downloadReportPdf()">تأیید و ذخیره PDF</button><button type="button" onclick="this.closest('dialog').close()">بستن</button></div></div><div id="reportPreviewContent"></div></dialog>
 <!-- Noto Sans Arabic
 Files: *
 Copyright:
@@ -254,7 +333,11 @@ const yearCache={};function start(y){if(!yearCache[y]){let t=Date.UTC(y+621,2,18
 function monthDay(y,m){return start(y)+((m-1)*30+Math.min(m-1,6))*86400000}
 function date(x){if(typeof x==='number'&&x>=30000&&x<70000)return jal(Date.UTC(1899,11,30,9)+Math.floor(x)*86400000);
 let a=digits(x).replace(/^(1[34]\d\d)\/(\d\d)(\d\d)$/,'$1/$2/$3').match(/^(1[34]\d\d)[.\/-]0?(\d{1,2})[.\/-]0?(\d{1,2})$/);if(!a)return '';let [,y,m,d]=a.map(Number);if(m<1||m>12||d<1||d>(m<=6?31:m<12?30:(start(y+1)-start(y))/86400000-336))return '';return y+'/'+pad(m)+'/'+pad(d)}
-const HEAD=["نام فارم", "استان", "نوع قرارداد", "شماره گله", "تاریخ جوجه ریزی", "تعداد جوجه ریزی", "نژاد", "سن گله", "سن  شروع درگیری", "تاریخ درگیری", "تاریخ روز تلفات", "تاریخ ثبت گزارش", "موجودی روز گله", "تعداد تلفات 72 ساعت قبل", "تعداد تلفات 48 ساعت قبل", "تعداد تلفات 24 ساعت قبل", "تعداد تلفات روز جاری", "تعداد تلفات کل", "درصد تلفات روزانه", "درصد تلفات کل", "علت اولیه  تلفات", "علت اولیه تلفات 2", "علت اولیه تلفات 3", "علت اولیه تلفات 4", "نوع حادثه یا بیماری", "تاریخ تشخیص", "نام دامپزشک  تشخیص دهنده", "تاریخ ویزیت گله", "تاریخ نمونه برداری", "نوع نمونه", "تاریخ ارسال به ازمایشگاه", "نام ازمایشگاه", "تشخیص نهایی دامپزشک", "تجویز", "شرح حال", "تاریخ ایمیل"],ref=HEAD.map(norm);
+const HEAD=["نام فارم", "استان", "نوع قرارداد", "شماره گله", "تاریخ جوجه ریزی", "تعداد جوجه ریزی", "نژاد", "سن گله", "سن  شروع درگیری", "تاریخ درگیری", "تاریخ روز تلفات", "تاریخ ثبت گزارش", "موجودی روز گله", "تعداد تلفات 72 ساعت قبل", "تعداد تلفات 48 ساعت قبل", "تعداد تلفات 24 ساعت قبل", "تعداد تلفات روز جاری", "تعداد تلفات کل", "درصد تلفات روزانه", "درصد تلفات کل", "علت اولیه  تلفات", "علت اولیه تلفات 2", "علت اولیه تلفات 3", "علت اولیه تلفات 4", "نوع حادثه یا بیماری", "تاریخ تشخیص", "نام دامپزشک  تشخیص دهنده", "تاریخ ویزیت گله", "تاریخ نمونه برداری", "نوع نمونه", "تاریخ ارسال به ازمایشگاه", "نام ازمایشگاه", "تشخیص نهایی دامپزشک", "تجویز", "شرح حال", "تاریخ ایمیل", "تعداد تلفات 36 ساعت قبل"],ref=HEAD.map(norm);
+const WEST_PROVINCES=new Set(['اذربایجانغربی','کردستان','کرمانشاه','ایلام','همدان','مرکزی','لرستان','زنجان','قزوین','اردبیل']);
+const EAST_PROVINCES=new Set(['خراسانرضوی','خراسانشمالی','خراسانجنوبی','سیستانوبلوچستان','کرمان','یزد','سمنان','گلستان','مازندران']);
+function regionOf(province){let n=norm(province);if(!n)return '';if(n==='غرب'||n.includes('غرب'))return 'غرب';if(n==='شرق'||n.includes('شرق'))return 'شرق';if(WEST_PROVINCES.has(n))return 'غرب';if(EAST_PROVINCES.has(n))return 'شرق';return 'سایر';}
+function headerIndex(labels,i){if(i!==36)return labels.indexOf(ref[i]);const aliases=['تعدادتلفات36ساعتقبل','تلفات36ساعتقبل','تلفات36ساعته','36ساعت','تلفات36'];for(const a of aliases){const j=labels.indexOf(norm(a));if(j>=0)return j}return -1;}
 async function excel(buf){
  let b=new Uint8Array(buf),dv=new DataView(b.buffer),u=i=>dv.getUint32(i,true),w=i=>dv.getUint16(i,true),utf=new TextDecoder(),wide=new TextDecoder('utf-16le'),i=b.length-22;
  while(i>=0&&u(i)!==0x06054b50)i--;if(i<0)throw Error('فایل XLSB سالم و بدون رمز انتخاب کنید.');
@@ -270,7 +353,7 @@ async function excel(buf){
  for(let [id,name] of sheets){
  let tag=rel.match(/<Relationship\s[^>]*>/g)?.find(t=>t.includes('Id="'+id+'"')),path=tag?.match(/Target="([^"]+)"/)?.[1];if(!path?.includes('worksheets/'))continue;
  let header,map,row,line,found=false;
- function flush(){if(!row)return;if(!map){let labels=row.map(norm);if(labels.includes(ref[0])&&labels.includes(ref[10])){map=ref.map(n=>labels.indexOf(n));if([0,3,4,5,10,16,17,20].some(k=>map[k]<0))throw Error('ستون ضروری در '+name+' موجود نیست');stats[name]=0;found=true}return}
+ function flush(){if(!row)return;if(!map){let labels=row.map(norm);if(labels.includes(ref[0])&&labels.includes(ref[10])){map=ref.map((n,i)=>headerIndex(labels,i));if([0,3,4,5,10,16,17,20].some(k=>map[k]<0))throw Error('ستون ضروری در '+name+' موجود نیست');stats[name]=0;found=true}return}
  let r=map.map(k=>row[k]??null);if(!norm(r[0])||norm(r[0])===ref[0]){if(r.some(x=>x!=null))ignored++;return}
  if(!r[10]&&!r[11]&&!r[3]){ignored++;return}
  for(let k of [4,9,10,11,25,27,28,30,35])if(r[k]!=null)r[k]=date(r[k])||r[k];
@@ -296,7 +379,7 @@ function prepare(all){
  let parent=new Map(),groups=new Map(),root=k=>{while(parent.has(k))k=parent.get(k);return k};
  for(let {r} of all){let n=norm(r[0]);if(r[3]&&num(r[5])>0){let k=JSON.stringify([norm(r[3]),num(r[5])]);if(groups.has(k)){let a=root(n),b=root(groups.get(k));if(a!==b)parent.set(a,b)}else groups.set(k,n)}}
  let days=new Map(),names=new Map();
- for(let o of all){let r=o.r,f=root(norm(r[0])),c=JSON.stringify([f,norm(r[3])||'@'+r[4]]),day=date(r[10]),k=c+'|'+(day||r[10]||r[11]);if(!names.has(f))names.set(f,new Set());names.get(f).add(r[0]);let v={...o,f,c,day,ca:[...new Set(r.slice(20,24).filter(x=>x&&x!=='#خطا'))],search:norm(r.join(' '))};let x=days.get(k);if(!x||better(v,x))days.set(k,v)}
+ for(let o of all){let r=o.r,f=root(norm(r[0])),c=JSON.stringify([f,norm(r[3])||'@'+r[4]]),day=date(r[10]),k=c+'|'+(day||r[10]||r[11]);if(!names.has(f))names.set(f,new Set());names.get(f).add(r[0]);let v={...o,f,c,day,region:regionOf(r[1]),ca:[...new Set(r.slice(20,24).filter(x=>x&&x!=='#خطا'))],search:norm(r.join(' '))};let x=days.get(k);if(!x||better(v,x))days.set(k,v)}
  let list=[...days.values()].sort((a,b)=>a.day.localeCompare(b.day));
  for(let x of list){x.names=[...names.get(x.f)];x.search+=norm(x.names.join(' '));let r=x.r;x.flags=[];
  if(!x.day)x.flags.push('تاریخ روز نامعتبر');if(!date(r[4])||date(r[4])>x.day)x.flags.push('تاریخ جوجه‌ریزی');if(!date(r[9])||date(r[9])>x.day)x.flags.push('تاریخ درگیری');if(!r[3])x.flags.push('بدون شماره گله');if(num(r[16])==null||num(r[17])==null)x.flags.push('آمار ناقص');if([5,12,13,14,15,16,17].some(k=>num(r[k])!=null&&num(r[k])<0))x.flags.push('آمار منفی نامعتبر');if(num(r[12])>num(r[5])||num(r[17])>num(r[5]))x.flags.push('بیشتر از جوجه‌ریزی');if(x.other)x.flags.push('هم‌پوشانی');if(x.names.length>1)x.flags.push('چند نام مرتبط')}
@@ -313,6 +396,18 @@ function analyze(rows,history){
 }
 const el=id=>document.getElementById(id),val=id=>el(id).value,esc=x=>String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),fmt=x=>x==null||!Number.isFinite(+x)?'—':Number(x).toLocaleString('fa-IR',{maximumFractionDigits:2}),pct=x=>x==null?'—':fmt(x)+'٪',dt=x=>'<bdi>'+esc(x||'—')+'</bdi>',info=t=>el('info').textContent=t;
 let db,store=new Map(),logs=[],rows=[],historyMap,mode=0,page=0,visible=[],target,printing=false;
+const multi={farm:new Set(),disease:new Set(),contract:new Set(),region:new Set()},pending={farm:new Set(),disease:new Set(),contract:new Set(),region:new Set()};
+const filterSources={};
+function buildChecks(id,values,set,searchId){
+ filterSources[id]=values.slice();const box=el(id);box.innerHTML='';
+ const all=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.checked=set.size===0;
+ cb.onchange=()=>{set.clear();buildChecks(id,values,set,searchId)};
+ all.append(cb,document.createTextNode('همه موارد'));box.append(all);
+ const q=norm(el(searchId)?.value||'');
+ values.filter(v=>!q||norm(v).includes(q)).forEach(v=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=set.has(v);c.onchange=()=>{c.checked?set.add(v):set.delete(v)};l.append(c,document.createTextNode(v));box.append(l)})
+}
+function applyFilters(){for(let k of Object.keys(multi)){multi[k].clear();pending[k].forEach(v=>multi[k].add(v))}el('filterStatus').textContent='فیلترها اعمال شدند.';render()}
+function clearSelections(){for(let k of Object.keys(pending)){pending[k].clear();multi[k].clear()}for(let id of ['farmSearch','diseaseSearch','contractSearch','regionSearch'])el(id).value='';for(let [id,k,sid] of [['farmChecks','farm','farmSearch'],['diseaseChecks','disease','diseaseSearch'],['contractChecks','contract','contractSearch'],['regionChecks','region','regionSearch']])buildChecks(id,filterSources[id]||[],pending[k],sid);el('filterStatus').textContent='همه موارد انتخاب شدند.';render()}
 function pick(){if(el('file').disabled)return;el('file').click()}
 const req=r=>new Promise((yes,no)=>{r.onsuccess=()=>yes(r.result);r.onerror=()=>no(r.error)});
 async function init(){el("file").disabled=true;
@@ -321,7 +416,7 @@ function persist(batch,log,restoredLogs=[]){return new Promise((yes,no)=>{if(!db
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({type:'KLP_FLOCK_HISTORY_1',records:[...store.values()],logs})],{type:'application/json'}));a.download='KLP_Flocks_'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 function dialog(html){el('details').innerHTML=html;el('modal').showModal();el('modal').scrollTop=0}
 el('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.value='';el('file').disabled=true;info('در حال خواندن شیت‌ها و مقایسه سابقه…');
- try{let data;if(/\.json$/i.test(f.name)){let j=JSON.parse(await f.text());if(j.type!=='KLP_FLOCK_HISTORY_1'||!Array.isArray(j.records)||j.records.some(x=>!Array.isArray(x.r)||x.r.length!==36||!x.r[0]))throw Error('پشتیبان معتبر نیست');data={out:j.records,restoredLogs:Array.isArray(j.logs)?j.logs.filter(x=>x&&Number.isFinite(x.id)&&typeof x.name==='string'&&typeof x.time==='string'&&typeof x.summary==='string'):[],stats:{'پشتیبان':j.records.length},ignored:0}}else data=await excel(await f.arrayBuffer());
+ try{let data;if(/\.json$/i.test(f.name)){let j=JSON.parse(await f.text());if(j.type!=='KLP_FLOCK_HISTORY_1'||!Array.isArray(j.records)||j.records.some(x=>!Array.isArray(x.r)||(x.r.length!==36&&x.r.length!==37)||!x.r[0]))throw Error('پشتیبان معتبر نیست');j.records.forEach(x=>{if(x.r.length===36)x.r.push(null)});data={out:j.records,restoredLogs:Array.isArray(j.logs)?j.logs.filter(x=>x&&Number.isFinite(x.id)&&typeof x.name==='string'&&typeof x.time==='string'&&typeof x.summary==='string'):[],stats:{'پشتیبان':j.records.length},ignored:0}}else data=await excel(await f.arrayBuffer());
  let d=delta(data.out,store),summary=Object.entries(data.stats).map(([k,n])=>k+' '+fmt(n)).join(' • ')+' | جدید '+fmt(d.add.length)+' • اصلاحی '+fmt(d.edit.length)+' • بدون تغییر '+fmt(d.same)+' • هم‌پوشانی '+fmt(d.dup)+' • قدیمی‌تر '+fmt(d.skip)+' • خارج از جدول '+fmt(data.ignored);
  let log={id:Date.now(),time:new Date().toLocaleString('fa-IR'),name:f.name,summary};
  async function save(revise){el('file').disabled=true;try{let batch=[...d.add,...(revise?d.edit:[])];if(!revise&&d.edit.length)log.summary+=' • بدون اعمال اصلاحات';for(let o of revise?d.edit:[]){let old=store.get(o.id);o.versions=[...(old.versions||[]),...(o.versions||[]),{r:old.r,s:old.s,l:old.l}];o.other=[...(old.other||[]),...(o.other||[])]}
@@ -333,41 +428,93 @@ el('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;e.target.valu
 function options(k,title,values){el(k).replaceChildren(new Option(title,''));for(let [id,n] of values.sort((a,b)=>String(a[1]).localeCompare(String(b[1]),'fa')))el(k).add(new Option(n,id))}
 function load(){rows=prepare([...store.values()]);historyMap=by(cycles(rows),x=>x.f);el('app').hidden=!rows.length;el('empty').hidden=!!rows.length;if(!rows.length)return;
  options('farm','همه فارم‌ها',[...historyMap].map(([k,a])=>[k,a.at(-1).r[0]+(a[0].names.length>1?' *':'')]));
- for(let [k,l,arr] of [['cause','همه علت‌های اولیه',rows.flatMap(x=>x.ca)],['breed','همه نژادها',rows.map(x=>x.r[6])],['contract','همه قراردادها',rows.map(x=>x.r[2])]])options(k,l,[...new Set(arr.filter(Boolean))].map(x=>[x,x]));resetAll()}
-function resetAll(){for(let id of ['q','farm','cause','breed','contract','from','to'])el(id).value='';el('basis').value='10';render()}
+ for(let [k,l,arr] of [['cause','همه علت‌های اولیه',rows.flatMap(x=>x.ca)],['breed','همه نژادها',rows.map(x=>x.r[6])],['contract','همه قراردادها',rows.map(x=>x.r[2])]])options(k,l,[...new Set(arr.filter(Boolean))].map(x=>[x,x]));
+ buildChecks('farmChecks',[...new Set(rows.map(x=>x.r[0]).filter(Boolean))].sort(),pending.farm,'farmSearch');
+ buildChecks('diseaseChecks',[...new Set(rows.flatMap(x=>[...x.ca,x.r[24]].filter(Boolean)))].sort(),pending.disease,'diseaseSearch');
+ buildChecks('contractChecks',[...new Set(rows.map(x=>x.r[2]).filter(Boolean))].sort(),pending.contract,'contractSearch');
+ buildChecks('regionChecks',['غرب','شرق','سایر'],pending.region,'regionSearch');
+ resetAll()}
+function resetAll(){for(let id of ['q','farm','cause','breed','contract','from','to'])el(id).value='';for(let k of Object.keys(multi)){multi[k].clear();pending[k].clear()}for(let [id,k,sid] of [['farmChecks','farm','farmSearch'],['diseaseChecks','disease','diseaseSearch'],['contractChecks','contract','contractSearch'],['regionChecks','region','regionSearch']])buildChecks(id,filterSources[id]||[],pending[k],sid);el('basis').value='10';el('filterStatus').textContent='همه فیلترها پاک شدند.';render()}
 function recent(n){let d=rows.findLast(x=>x.day)?.day;if(!d)return;let [y,m,z]=d.split('/').map(Number);el('basis').value='10';el('to').value=d;el('from').value=jal(monthDay(y,m)+(z-n)*86400000);render()}
 function showDates(e){target=e;let d=e.value||rows.at(-1)?.day||jal(Date.now()),[y,m]=d.split('/');el('jy').value=y;el('jm').value=+m;days();el('calendar').showModal()}
 function days(){let y=+val('jy'),m=+val('jm'),first=monthDay(y,m),g=el('days');g.innerHTML='ش ی د س چ پ ج'.split(' ').map(x=>'<b>'+x+'</b>').join('');
  for(let i=1;i<=31;i++){let d=date(y+'/'+m+'/'+i);if(!d)break;let b=document.createElement('button');b.textContent=fmt(i);if(i===1)b.style.gridColumnStart=(new Date(first).getUTCDay()+1)%7+1;b.onclick=()=>choose(d);if(target.value===d)b.className='on';g.append(b)}}
 function move(n){let a=+val('jy')*12 + +val('jm')-1+n;if(a<15600||a>=18000)return;el('jy').value=Math.floor(a/12);el('jm').value=a%12+1;days()}
-function choose(d){target.value=d;el('calendar').close();render()}
+function choose(d){target.value=d;el('calendar').close();el('filterStatus').textContent='تاریخ انتخاب شد؛ برای اعمال بازه «اعمال فیلترها» را بزنید.'}
 'فروردین اردیبهشت خرداد تیر مرداد شهریور مهر آبان آذر دی بهمن اسفند'.split(' ').forEach((m,i)=>el('jm').add(new Option(m,i+1)));for(let y=1300;y<1500;y++)el('jy').add(new Option(String(y),y));el('jy').onchange=el('jm').onchange=days;
-for(let k of ['farm','basis','contract','breed','cause'])el(k).onchange=()=>render();
+for(let k of ['farm','basis','contract','breed','cause','from','to'])el(k).onchange=()=>{el('filterStatus').textContent='تغییرات فیلتر آماده است؛ برای مشاهده نتیجه «اعمال فیلترها» را بزنید.'};
+for(let [sid,id,k] of [['farmSearch','farmChecks','farm'],['diseaseSearch','diseaseChecks','disease'],['contractSearch','contractChecks','contract'],['regionSearch','regionChecks','region']])el(sid).oninput=()=>buildChecks(id,filterSources[id]||[],pending[k],sid);
 let timer;el('q').oninput=()=>{clearTimeout(timer);timer=setTimeout(()=>render(),160)};
 const tabs=[...document.querySelectorAll('nav button')];tabs.forEach((b,i)=>b.onclick=()=>{mode=i;render()});
 function render(p=0){
  page=p;tabs.forEach((b,i)=>b.classList.toggle('on',mode===i));let q=norm(val('q')),f=val('farm'),a=val('from'),b=val('to'),k=+val('basis'),cause=val('cause'),breed=val('breed'),contract=val('contract');
- let ok=!(a&&b&&a>b),data=ok?rows.filter(x=>{let d=date(x.r[k]);return (!a&&!b||date(d)&&(!a||d>=a)&&(!b||d<=b))&&(!f||x.f===f)&&(!q||x.search.includes(q))&&(!cause||x.ca.includes(cause))&&(!breed||x.r[6]===breed)&&(!contract||x.r[2]===contract)}):[];
+ let ok=!(a&&b&&a>b),data=ok?rows.filter(x=>{let d=date(x.r[k]);return (!a&&!b||date(d)&&(!a||d>=a)&&(!b||d<=b))&&(!f||x.f===f)&&(!q||x.search.includes(q))&&(!cause||x.ca.includes(cause))&&(!breed||x.r[6]===breed)&&(!contract||x.r[2]===contract)&&(!multi.farm.size||multi.farm.has(x.r[0]))&&(!multi.disease.size||[...x.ca,x.r[24]].some(v=>multi.disease.has(v)))&&(!multi.contract.size||multi.contract.has(x.r[2]))&&(!multi.region.size||multi.region.has(regionOf(x.r[1])))}):[];
  let s=analyze(data,historyMap),last=s.cs[0],m=s.months.slice(-12),max=Math.max(1,...m.map(x=>x[1]));
- el('printScope').textContent=mode===4?'همه ورودها، مستقل از فیلتر':!ok?'ابتدای بازه بعد از پایان آن است.':[el('basis').selectedOptions[0].text+' از '+(a||'ابتدا')+' تا '+(b||'انتها'),f&&el('farm').selectedOptions[0].text,val('q'),cause,breed,contract,'روزهای تلفات '+(data.find(x=>x.day)?.day||'—')+' تا '+(last?.day||'—'),fmt(data.length)+' گزارش'].filter(Boolean).join('   •   ');
+ el('printScope').textContent=mode===4?'همه ورودها، مستقل از فیلتر':!ok?'ابتدای بازه بعد از پایان آن است.':[el('basis').selectedOptions[0].text+' از '+(a||'ابتدا')+' تا '+(b||'انتها'),f&&el('farm').selectedOptions[0].text,val('q'),cause,breed,contract,...Object.values(multi).flatMap(z=>[...z]),'روزهای تلفات '+(data.find(x=>x.day)?.day||'—')+' تا '+(last?.day||'—'),fmt(data.length)+' گزارش'].filter(Boolean).join('   •   ');
  let cards=[['فارم مرتبط',fmt(s.farms),'تطبیق نام و مشخصات گله'],['دوره دارای گزارش',fmt(s.cs.length),fmt(s.repeat)+' دوره با سابقه قبلی'],['تلفات روزهای گزارش‌شده',fmt(s.observed?s.loss:null),fmt(s.observed)+' گزارش عددی • قطعه'],['تلفات تجمعی وزنی',pct(s.qty?100*s.total/s.qty:null),fmt(s.good)+' دوره با آمار معتبر'],['فاقد آمار معتبر روز',fmt(data.length-s.observed),'آمار خالی یا منفی در جمع لحاظ نشده']];
  el('dashboard').innerHTML=mode>1||!data.length?'':'<div class="grid">'+cards.map(([t,v,z])=>'<article>'+t+'<strong>'+v+'</strong><small>'+z+'</small></article>').join('')+'</div><div class="charts"><article><h2>علت‌های اولیه • تعداد دوره</h2>'+ (s.freq.slice(0,6).map(([l,n])=>'<div class="flex">'+esc(l)+'<b class="end">'+fmt(n)+'</b></div><div class="bar"><i style="width:'+100*n/s.freq[0][1]+'%"></i></div>').join('')||'علتی ثبت نشده')+'</article><article><h2>تعداد گزارش روزانه به تفکیک ماه تلفات</h2><div class="monthly">'+m.map(([z,n])=>'<div class="col">'+fmt(n)+'<i style="height:'+Math.ceil(138*n/max)+'px"></i>'+z.slice(2)+'</div>').join('')+'</div><small>حداکثر ۱۲ ماه دارای گزارش • افزایش تعداد گزارش به معنی افزایش شیوع نیست.</small></article></div><div class="note">'+(s.freq.length?'پرتکرارترین عنوان اولیه «'+esc(s.freq[0][0])+'» در '+fmt(s.freq[0][1])+' دوره ثبت شده است. ':'')+'تشخیص نهایی در '+fmt(s.final)+' گزارش ثبت شده است. نرخ وزنی از آخرین آمار معتبر هر دوره در انتخاب به دست آمده است. سابقه قبلی از کل آرشیو است. ستاره نشان‌دهنده ارتباط احتمالی چند نام است.'+(f?'<br>'+esc(last.names.join(' • ')):'')+'</div>';
  visible=mode===4?logs:mode===3?data.filter(x=>x.flags.length).reverse():mode===2?data.reverse():s.cs;
- let heads=mode===4?['فایل','زمان ورود','نتیجه']:mode===3?['فارم','گله','تاریخ','موارد نیازمند بررسی','شیت / ردیف']:mode===2?['فارم','گله','روز تلفات','موجودی','۷۲ ساعت','۴۸ ساعت','۲۴ ساعت','امروز','تغییر روزانه','تجمعی','علت اولیه']:['فارم / گله','جوجه‌ریزی / تعداد','شروع درگیری / سن','آخرین روز / تلفات روز','تجمعی / درصد / تاریخ آمار','علت‌های دوره','دوره ثبت‌شده قبلی / تلفات','علت‌های قبلی','تغییر واحد درصد'];
+ let heads=mode===4?['فایل','زمان ورود','نتیجه']:mode===3?['فارم','گله','تاریخ','موارد نیازمند بررسی','شیت / ردیف']:mode===2?['فارم','گله','روز تلفات','موجودی','۷۲ ساعت قبل','۴۸ ساعت قبل','۳۶ ساعت قبل','۲۴ ساعت قبل','تلفات روز جاری','تغییر روزانه','تجمعی','علت تلفات']:['فارم / گله','جوجه‌ریزی / تعداد','شروع درگیری / سن','آخرین روز / تلفات روز','تجمعی / درصد / تاریخ آمار','علت‌های دوره','بیماری / حادثه','مدت از روز اول دوره تا تاریخ گزارش','دوره ثبت‌شده قبلی / تلفات','علت‌های قبلی','تغییر واحد درصد'];
  el('title').textContent=(mode<2?'مقایسه با دوره قبلی':tabs[mode].textContent)+' • '+fmt(visible.length)+(printing&&mode===0?' • حداکثر ۲۰ دوره اخیر':'');
  let limit=printing?mode===0?20:visible.length:35,offset=page*limit;
  function cells(x,i){if(mode===4)return [x.name,x.time,x.summary].map(esc);let r=x.r,link='<button class="link" onclick="detail('+i+')">'+esc(r[0])+(x.names.length>1?' *':'')+'</button>',cause=esc(x.ca.join('، ')||'—'),delta=num(r[16])!=null&&num(r[15])!=null?num(r[16])-num(r[15]):null;
  if(mode===3)return [link,esc(r[3]),dt(r[10]),esc(x.flags.join('، ')),esc(x.s)+' / '+fmt(x.l)];
- if(mode===2)return [link,esc(r[3]),dt(r[10]),...[12,13,14,15,16].map(j=>fmt(num(r[j]))),'<span class="'+(delta>0?'warn':'')+'">'+(delta>0?'↑ ':'')+fmt(delta)+'</span>',fmt(num(r[17])),cause];
- let pr=x.prev,d=pr?.pct!=null&&x.pct!=null?x.pct-pr.pct:null;
- return [link+'<br>'+esc(r[3]),dt(x.placed)+'<br>'+fmt(num(r[5])),dt(x.start)+'<br>'+fmt(num(x.rows.find(z=>z.r[9]===x.start)?.r[8])),dt(x.day)+'<br>'+fmt(num(r[16])),fmt(x.total)+' • '+pct(x.pct)+'<br>'+dt(x.t?.day),cause,pr?esc(pr.r[3])+' • '+pct(pr.pct)+'<br>'+dt(pr.t?.day||pr.day):'بدون سابقه',esc(pr?.ca.join('، ')||'—'),'<span class="'+(d>0?'warn':'')+'">'+(d>0?'↑ ':'')+fmt(d)+'</span>']}
+ if(mode===2)return [link,esc(r[3]),dt(r[10]),...[12,13,14,15,36,16].map(j=>fmt(num(r[j]))),'<span class="'+(delta>0?'warn':'')+'">'+(delta>0?'↑ ':'')+fmt(delta)+'</span>',fmt(num(r[17])),cause];
+ let pr=x.prev,d=pr?.pct!=null&&x.pct!=null?x.pct-pr.pct:null,age=x.placed&&x.day?Math.max(0,Math.floor((date(x.day)-date(x.placed))/86400000)+1):null,ill=[...new Set(x.rows.map(z=>z.r[24]).filter(Boolean))].join('، ');
+ return [link+'<br>'+esc(r[3]),dt(x.placed)+'<br>'+fmt(num(r[5])),dt(x.start)+'<br>'+fmt(num(x.rows.find(z=>z.r[9]===x.start)?.r[8])),dt(x.day)+'<br>'+fmt(num(r[16])),fmt(x.total)+' • '+pct(x.pct)+'<br>'+dt(x.t?.day),cause,ill||'—',age==null?'—':fmt(age)+' روز',pr?esc(pr.r[3])+' • '+pct(pr.pct)+'<br>'+dt(pr.t?.day||pr.day):'بدون سابقه',esc(pr?.ca.join('، ')||'—'),'<span class="'+(d>0?'warn':'')+'">'+(d>0?'↑ ':'')+fmt(d)+'</span>']}
  el('table').innerHTML=visible.length?'<table><thead><tr>'+heads.map(t=>'<th>'+t+'</th>').join('')+'</tr></thead><tbody>'+visible.slice(offset,offset+limit).map((x,i)=>'<tr>'+cells(x,i+offset).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'موردی پیدا نشد.';el('table').scrollTop=0;
  el('pages').innerHTML=visible.length>limit?'<button onclick="render('+(page-1)+')" '+(!page?'disabled':'')+'>قبلی</button>'+fmt(page+1)+' از '+fmt(Math.ceil(visible.length/limit))+'<button onclick="render('+(page+1)+')" '+(offset+limit>=visible.length?'disabled':'')+'>بعدی</button>':'';
 }
 function detail(i){let x=visible[i],items=x.rows||[x];let show=o=>'<p>'+esc(o.s)+' • ردیف '+fmt(o.l)+'</p>'+o.r.map((v,k)=>v==null?'':'<p><b>'+esc(HEAD[k])+'</b>　'+esc(v)+'</p>').join('');
  dialog('<h2>'+esc(x.r[0])+' • گله '+esc(x.r[3])+'</h2><button id="focusFarm" class="main">نمایش تمام دوره‌های مرتبط</button><p>'+esc(x.names.join(' • '))+'</p>'+items.slice().reverse().map((z,j)=>'<details '+(!j?'open':'')+'><summary>'+dt(z.r[10])+' • '+fmt(num(z.r[16]))+' قطعه</summary>'+show(z)+[...(z.versions||[]),...(z.other||[])].map(a=>'<details><summary>نسخه قبلی / هم‌پوشان</summary>'+show(a)+'</details>').join('')+'</details>').join(''));el('focusFarm').onclick=()=>{el('modal').close();mode=1;resetAll();el('farm').value=x.f;render()}}
-let oldPage=0;function pdf(){if(!visible.length)return alert('ابتدا فایل و بازه دارای داده را انتخاب کنید.');if(mode>0&&visible.length>300&&!confirm('تمام '+fmt(visible.length)+' ردیف چاپ می‌شود. ادامه می‌دهید؟'))return;oldPage=page;printing=true;render();window.print()}
-window.onafterprint=()=>{if(printing){printing=false;render(oldPage)}};
+function pdf(){
+ const q=norm(val('q')),f=val('farm'),from=val('from'),to=val('to'),k=+val('basis'),cause=val('cause'),breed=val('breed'),contract=val('contract');
+ const valid=!(from&&to&&from>to);
+ const data=valid?rows.filter(x=>{let d=date(x.r[k]);return (!from&&!to||date(d)&&(!from||d>=from)&&(!to||d<=to))&&(!f||x.f===f)&&(!q||x.search.includes(q))&&(!cause||x.ca.includes(cause))&&(!breed||x.r[6]===breed)&&(!contract||x.r[2]===contract)&&(!multi.farm.size||multi.farm.has(x.r[0]))&&(!multi.disease.size||[...x.ca,x.r[24]].some(v=>multi.disease.has(v)))&&(!multi.contract.size||multi.contract.has(x.r[2]))&&(!multi.region.size||multi.region.has(regionOf(x.r[1])))}):[];
+ if(!data.length)return alert('برای فیلترهای انتخاب‌شده داده‌ای وجود ندارد.');
+ const cs=cycles(data).sort((x,y)=>y.day.localeCompare(x.day)),stats=analyze(data,historyMap),reportDate=jal(Date.now());
+ const filters=[f&&el('farm').selectedOptions[0].text,q,cause,breed,contract,...Object.values(multi).flatMap(z=>[...z])].filter(Boolean).join('، ')||'بدون فیلتر اضافی';
+ const body=cs.slice(0,9).map((x,i)=>{let r=x.r,age=x.placed&&x.day?Math.max(1,Math.floor((date(x.day)-date(x.placed))/86400000)+1):null,startAge=x.start?fmt(num(x.rows.find(z=>date(z.r[9])===x.start)?.r[8])):'—',ill=[...new Set(x.rows.map(z=>z.r[24]).filter(Boolean))].join('، ')||'—',reason=x.ca.join('، ')||'—';
+ const latest=x.t?.r||r,reg=x.region||regionOf(r[1])||'—',contractName=r[2]||'—';
+ return `<tr><td>${i+1}</td><td>${esc(r[0])}<br>گله ${esc(r[3])}</td><td>${esc(reg)}<br>${esc(contractName)}</td><td>${dt(x.start)}<br>سن ${startAge}</td><td>${dt(x.day)}<br>${age==null?'—':fmt(age)+' روز'}</td><td>${fmt(num(latest[15]))}<br>${fmt(num(latest[36]))}<br>${fmt(num(latest[14]))}<br>${fmt(num(latest[13]))}</td><td>${fmt(x.total)} / ${pct(x.pct)}</td><td>${esc(reason)}<br>${esc(ill)}</td></tr>`}).join('');
+ const reportHtml=`<div class="mp-page"><div class="mp-head"><div><h1>گزارش مدیریتی پایش گله‌های بیمار</h1><div>کنترل کیفیت گلستان | خلاصه وضعیت گله‌ها و تلفات</div></div><div class="mp-meta">تاریخ تهیه: ${reportDate}<br>فیلتر تاریخ: ${esc(from||'ابتدای سوابق')} تا ${esc(to||'آخرین تاریخ')}<br>انتخاب‌ها: ${esc(filters)}</div></div>
+ <div class="mp-cards"><div class="mp-card">فارم‌های منتخب<b>${fmt(stats.farms)}</b></div><div class="mp-card">دوره‌های دارای گزارش<b>${fmt(cs.length)}</b></div><div class="mp-card">تلفات روزانه ثبت‌شده<b>${fmt(stats.loss)}</b></div><div class="mp-card">درصد تجمعی وزنی<b>${pct(stats.qty?100*stats.total/stats.qty:null)}</b></div><div class="mp-card">گزارش دارای آمار<b>${fmt(stats.observed)}</b></div></div>
+ <b>خلاصه مدیریتی دوره‌ها (حداکثر ۹ دوره اخیر برای حفظ یک‌صفحه‌ای بودن)</b><div style="font-size:8px;margin:2px 0">ترتیب تلفات ساعتی در جدول: ۲۴ ساعت، ۳۶ ساعت، ۴۸ ساعت، ۷۲ ساعت</div><table><thead><tr><th style="width:3%">ردیف</th><th style="width:13%">فارم / گله</th><th style="width:10%">منطقه / قرارداد</th><th style="width:11%">شروع درگیری / سن</th><th style="width:11%">آخرین روز / چند روز</th><th style="width:13%">۲۴ / ۳۶ / ۴۸ / ۷۲ ساعت</th><th style="width:13%">تلفات کل / درصد کل</th><th style="width:26%">علت تلفات / بیماری</th></tr></thead><tbody>${body}</tbody></table>
+ <div class="mp-note">درصد تجمعی بر اساس آخرین آمار تجمعی معتبر هر دوره و تعداد جوجه همان رکورد محاسبه شده است. داده خالی، صفر فرض نشده است. در این نسخه، خروجی مدیریتی حداکثر ۹ دوره را برای حفظ یک صفحه نمایش می‌دهد.</div><div class="mp-foot">KLP • سامانه پایش گله‌ها</div></div>`;
+ el('reportPreviewContent').innerHTML=reportHtml;el('reportPreview').showModal();
+}
+function downloadReportPdf(){
+ const src=el('reportPreviewContent').querySelector('.mp-page');
+ if(!src)return;
+ try{localStorage.setItem('KLP_LAST_MANAGEMENT_REPORT',JSON.stringify({savedAt:new Date().toISOString(),html:src.outerHTML}))}catch(e){}
+ const frame=document.createElement('iframe');
+ frame.setAttribute('title','چاپ گزارش مدیریتی');
+ frame.style.cssText='position:fixed;left:-10000px;top:0;width:297mm;height:210mm;border:0;opacity:0;pointer-events:none;z-index:-1';
+ document.body.appendChild(frame);
+ const report=src.outerHTML;
+ const printDoc=`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>گزارش مدیریتی پایش گله‌ها</title><style>
+@page{size:A4 landscape;margin:6mm}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#fff;color:#172a38;direction:rtl;font-family:"B Nazanin",Tahoma,Arial,sans-serif}
+body{width:297mm;height:210mm;overflow:hidden;padding:0}
+.mp-page{width:100%;height:198mm;min-height:198mm;max-height:198mm;overflow:hidden;padding:7mm 8mm;background:#fff;position:relative}
+.mp-page:before{content:"";position:absolute;top:0;left:0;right:0;height:25mm;background:linear-gradient(135deg,#123e50,#087f85 65%,#4fa5a4);clip-path:polygon(0 0,100% 0,100% 70%,92% 78%,84% 70%,75% 82%,66% 70%,57% 80%,48% 68%,38% 82%,28% 70%,18% 80%,9% 68%,0 78%)}
+.mp-page>*{position:relative;z-index:1}.mp-head{height:20mm;display:flex;justify-content:space-between;align-items:center;color:#fff;padding:0 5mm;margin:0 0 3mm}.mp-head h1{font-family:"B Titr","B Nazanin",Tahoma,Arial,sans-serif;font-size:18px;margin:0 0 2px;color:#fff}.mp-head div{color:#fff}.mp-meta{font-size:8px;text-align:left;line-height:1.7}
+.mp-cards{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin:2mm 0 3mm}.mp-card{border:1px solid #b8c5cb;border-radius:6px;padding:2mm 1mm;background:#f7fbfc;text-align:center;font-size:9px}.mp-card b{display:block;font-family:"B Titr","B Nazanin",Tahoma,Arial,sans-serif;font-size:15px;margin-top:1mm;color:#087f85}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:7px;background:#fff}th,td{border:1px solid #aebcc2;padding:1.4mm 1mm;line-height:1.25;overflow-wrap:anywhere;vertical-align:middle}th{font-family:"B Titr","B Nazanin",Tahoma,Arial,sans-serif;background:#dcebed;color:#17374a;font-size:7.5px}.mp-note{font-size:7px;border:1px solid #c5d2d7;border-radius:4px;padding:1.5mm;margin-top:2mm;background:#f7fbfc}.mp-foot{font-size:6px;margin-top:1mm;text-align:left;color:#647985}
+</style></head><body>${report}</body></html>`;
+ const cleanup=()=>{try{frame.contentWindow.onafterprint=null}catch(e){}frame.remove()};
+ try{
+   const doc=frame.contentDocument||frame.contentWindow.document;
+   doc.open();doc.write(printDoc);doc.close();
+   el('reportPreview').close();
+   let invoked=false;const invokePrint=()=>{if(invoked||!document.body.contains(frame))return;invoked=true;try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){cleanup();alert('چاپ PDF در این مرورگر اجرا نشد. از منوی چاپ مرورگر استفاده کنید.')}};
+   frame.onload=()=>setTimeout(invokePrint,250);
+   setTimeout(invokePrint,700);
+   setTimeout(cleanup,10000);
+ }catch(e){cleanup();alert('ساخت خروجی PDF ناموفق بود: '+e.message)}
+}
+window.onafterprint=()=>{el('managementPrint').innerHTML=''};
 init();
 </script>
 <script>
